@@ -72,6 +72,11 @@
 			}
 		]
 	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
 	"installers" : 
 	[
 		{
@@ -161,7 +166,7 @@
 				},
 				{
 					"id" : "OpenGL::@662453be02e81ddd067b",
-					"index" : 0
+					"index" : 1
 				},
 				{
 					"id" : "sfml-graphics::@05826a7f30b7c69d94d4",

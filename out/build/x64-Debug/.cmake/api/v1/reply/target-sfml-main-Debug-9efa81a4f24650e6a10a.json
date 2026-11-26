@@ -79,6 +79,11 @@
 			}
 		]
 	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
 	"compileGroups" : 
 	[
 		{
@@ -110,11 +115,11 @@
 			[
 				{
 					"backtrace" : 7,
-					"path" : "D:/Napier/Software Engineering Methods/RuneSiege/lib/SFML/include"
+					"path" : "D:/GameProjects/RuneSiege/lib/SFML/include"
 				},
 				{
 					"backtrace" : 7,
-					"path" : "D:/Napier/Software Engineering Methods/RuneSiege/lib/SFML/src"
+					"path" : "D:/GameProjects/RuneSiege/lib/SFML/src"
 				}
 			],
 			"language" : "CXX",
@@ -140,7 +145,7 @@
 		],
 		"prefix" : 
 		{
-			"path" : "D:/Napier/Software Engineering Methods/RuneSiege/out/install/x64-Debug"
+			"path" : "D:/GameProjects/RuneSiege/out/install/x64-debug"
 		}
 	},
 	"name" : "sfml-main",

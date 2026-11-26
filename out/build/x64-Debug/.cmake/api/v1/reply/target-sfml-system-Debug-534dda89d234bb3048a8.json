@@ -23,6 +23,7 @@
 			"add_library",
 			"sfml_add_library",
 			"install",
+			"target_link_libraries",
 			"target_compile_definitions",
 			"add_definitions",
 			"target_include_directories"
@@ -58,6 +59,12 @@
 			},
 			{
 				"command" : 3,
+				"file" : 1,
+				"line" : 104,
+				"parent" : 0
+			},
+			{
+				"command" : 4,
 				"file" : 0,
 				"line" : 216,
 				"parent" : 1
@@ -66,18 +73,23 @@
 				"file" : 2
 			},
 			{
-				"command" : 4,
+				"command" : 5,
 				"file" : 2,
 				"line" : 197,
-				"parent" : 5
+				"parent" : 6
 			},
 			{
-				"command" : 5,
+				"command" : 6,
 				"file" : 0,
 				"line" : 204,
 				"parent" : 1
 			}
 		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
 	},
 	"compileGroups" : 
 	[
@@ -94,27 +106,27 @@
 			"defines" : 
 			[
 				{
-					"backtrace" : 4,
+					"backtrace" : 5,
 					"define" : "SFML_STATIC"
 				},
 				{
-					"backtrace" : 6,
+					"backtrace" : 7,
 					"define" : "_CRT_SECURE_NO_DEPRECATE"
 				},
 				{
-					"backtrace" : 6,
+					"backtrace" : 7,
 					"define" : "_SCL_SECURE_NO_WARNINGS"
 				}
 			],
 			"includes" : 
 			[
 				{
-					"backtrace" : 7,
-					"path" : "D:/Napier/Software Engineering Methods/RuneSiege/lib/SFML/include"
+					"backtrace" : 8,
+					"path" : "D:/GameProjects/RuneSiege/lib/SFML/include"
 				},
 				{
-					"backtrace" : 7,
-					"path" : "D:/Napier/Software Engineering Methods/RuneSiege/lib/SFML/src"
+					"backtrace" : 8,
+					"path" : "D:/GameProjects/RuneSiege/lib/SFML/src"
 				}
 			],
 			"language" : "CXX",
@@ -155,9 +167,23 @@
 		],
 		"prefix" : 
 		{
-			"path" : "D:/Napier/Software Engineering Methods/RuneSiege/out/install/x64-Debug"
+			"path" : "D:/GameProjects/RuneSiege/out/install/x64-debug"
 		}
 	},
+	"interfaceLinkLibraries" : 
+	[
+		{
+			"backtrace" : 4,
+			"fragment" : "winmm"
+		}
+	],
+	"linkLibraries" : 
+	[
+		{
+			"backtrace" : 4,
+			"fragment" : "winmm"
+		}
+	],
 	"name" : "sfml-system",
 	"nameOnDisk" : "sfml-system-s-d.lib",
 	"paths" : 

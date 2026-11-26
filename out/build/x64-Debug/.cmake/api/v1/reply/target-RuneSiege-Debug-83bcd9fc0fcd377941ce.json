@@ -111,6 +111,18 @@
 			}
 		]
 	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	},
+	"compileDependencies" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "sfml-graphics::@05826a7f30b7c69d94d4"
+		}
+	],
 	"compileGroups" : 
 	[
 		{
@@ -131,7 +143,7 @@
 			[
 				{
 					"backtrace" : 2,
-					"path" : "D:/Napier/Software Engineering Methods/RuneSiege/lib/SFML/include"
+					"path" : "D:/GameProjects/RuneSiege/lib/SFML/include"
 				}
 			],
 			"language" : "CXX",
@@ -174,7 +186,11 @@
 				"role" : "flags"
 			},
 			{
-				"fragment" : "/machine:x64 /debug /INCREMENTAL /subsystem:console",
+				"fragment" : "/machine:x64 /debug /INCREMENTAL",
+				"role" : "flags"
+			},
+			{
+				"fragment" : "/subsystem:console",
 				"role" : "flags"
 			},
 			{
@@ -209,7 +225,7 @@
 			},
 			{
 				"backtrace" : 13,
-				"fragment" : "\"D:\\Napier\\Software Engineering Methods\\RuneSiege\\lib\\SFML\\extlibs\\libs-msvc-universal\\x64\\freetype.lib\"",
+				"fragment" : "D:\\GameProjects\\RuneSiege\\lib\\SFML\\extlibs\\libs-msvc-universal\\x64\\freetype.lib",
 				"role" : "libraries"
 			},
 			{
@@ -219,6 +235,13 @@
 		],
 		"language" : "CXX"
 	},
+	"linkLibraries" : 
+	[
+		{
+			"backtrace" : 2,
+			"id" : "sfml-graphics::@05826a7f30b7c69d94d4"
+		}
+	],
 	"name" : "RuneSiege",
 	"nameOnDisk" : "RuneSiege.exe",
 	"paths" : 

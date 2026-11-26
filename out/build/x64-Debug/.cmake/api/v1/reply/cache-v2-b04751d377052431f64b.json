@@ -27,7 +27,7 @@
 				}
 			],
 			"type" : "FILEPATH",
-			"value" : "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.43.34808/bin/Hostx64/x64/lib.exe"
+			"value" : "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/lib.exe"
 		},
 		{
 			"name" : "CMAKE_BUILD_TYPE",
@@ -51,7 +51,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "d:/Napier/Software Engineering Methods/RuneSiege/out/build/x64-Debug"
+			"value" : "d:/GameProjects/RuneSiege/out/build/x64-Debug"
 		},
 		{
 			"name" : "CMAKE_CACHE_MAJOR_VERSION",
@@ -63,7 +63,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "3"
+			"value" : "4"
 		},
 		{
 			"name" : "CMAKE_CACHE_MINOR_VERSION",
@@ -75,7 +75,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "30"
+			"value" : "3"
 		},
 		{
 			"name" : "CMAKE_CACHE_PATCH_VERSION",
@@ -87,7 +87,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "5"
+			"value" : "1"
 		},
 		{
 			"name" : "CMAKE_COMMAND",
@@ -99,7 +99,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe"
+			"value" : "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe"
 		},
 		{
 			"name" : "CMAKE_CPACK_COMMAND",
@@ -111,7 +111,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cpack.exe"
+			"value" : "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cpack.exe"
 		},
 		{
 			"name" : "CMAKE_CTEST_COMMAND",
@@ -123,7 +123,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/ctest.exe"
+			"value" : "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/ctest.exe"
 		},
 		{
 			"name" : "CMAKE_CXX_COMPILER",
@@ -139,7 +139,7 @@
 				}
 			],
 			"type" : "STRING",
-			"value" : "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.43.34808/bin/Hostx64/x64/cl.exe"
+			"value" : "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe"
 		},
 		{
 			"name" : "CMAKE_CXX_FLAGS",
@@ -251,7 +251,7 @@
 				}
 			],
 			"type" : "STRING",
-			"value" : "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.43.34808/bin/Hostx64/x64/cl.exe"
+			"value" : "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe"
 		},
 		{
 			"name" : "CMAKE_C_FLAGS",
@@ -442,6 +442,22 @@
 			"value" : "/debug /INCREMENTAL"
 		},
 		{
+			"name" : "CMAKE_EXPORT_BUILD_DATABASE",
+			"properties" : 
+			[
+				{
+					"name" : "ADVANCED",
+					"value" : "1"
+				},
+				{
+					"name" : "HELPSTRING",
+					"value" : "Enable/Disable output of build database during the build."
+				}
+			],
+			"type" : "BOOL",
+			"value" : ""
+		},
+		{
 			"name" : "CMAKE_EXPORT_COMPILE_COMMANDS",
 			"properties" : 
 			[
@@ -479,7 +495,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "D:/Napier/Software Engineering Methods/RuneSiege/out/build/x64-Debug/CMakeFiles/pkgRedirects"
+			"value" : "D:/GameProjects/RuneSiege/out/build/x64-Debug/CMakeFiles/pkgRedirects"
 		},
 		{
 			"name" : "CMAKE_GENERATOR",
@@ -539,7 +555,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "D:/Napier/Software Engineering Methods/RuneSiege"
+			"value" : "D:/GameProjects/RuneSiege"
 		},
 		{
 			"name" : "CMAKE_INSTALL_BINDIR",
@@ -743,7 +759,7 @@
 				}
 			],
 			"type" : "PATH",
-			"value" : "D:/Napier/Software Engineering Methods/RuneSiege/out/install/x64-Debug"
+			"value" : "D:/GameProjects/RuneSiege/out/install/x64-debug"
 		},
 		{
 			"name" : "CMAKE_INSTALL_RUNSTATEDIR",
@@ -823,7 +839,19 @@
 				}
 			],
 			"type" : "FILEPATH",
-			"value" : "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.43.34808/bin/Hostx64/x64/link.exe"
+			"value" : "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/link.exe"
+		},
+		{
+			"name" : "CMAKE_LIST_FILE_NAME",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Name of CMakeLists files to read"
+				}
+			],
+			"type" : "INTERNAL",
+			"value" : "CMakeLists.txt"
 		},
 		{
 			"name" : "CMAKE_MAKE_PROGRAM",
@@ -835,7 +863,7 @@
 				}
 			],
 			"type" : "FILEPATH",
-			"value" : "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/Ninja/ninja.exe"
+			"value" : "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/Ninja/ninja.exe"
 		},
 		{
 			"name" : "CMAKE_MODULE_LINKER_FLAGS",
@@ -970,6 +998,18 @@
 			"value" : "1"
 		},
 		{
+			"name" : "CMAKE_PROJECT_COMPAT_VERSION",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Value Computed by CMake"
+				}
+			],
+			"type" : "STATIC",
+			"value" : ""
+		},
+		{
 			"name" : "CMAKE_PROJECT_DESCRIPTION",
 			"properties" : 
 			[
@@ -1004,6 +1044,18 @@
 			],
 			"type" : "STATIC",
 			"value" : "RuneSiege"
+		},
+		{
+			"name" : "CMAKE_PROJECT_SPDX_LICENSE",
+			"properties" : 
+			[
+				{
+					"name" : "HELPSTRING",
+					"value" : "Value Computed by CMake"
+				}
+			],
+			"type" : "STATIC",
+			"value" : ""
 		},
 		{
 			"name" : "CMAKE_RANLIB",
@@ -1135,7 +1187,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.30"
+			"value" : "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3"
 		},
 		{
 			"name" : "CMAKE_SHARED_LINKER_FLAGS",
@@ -1259,7 +1311,7 @@
 				},
 				{
 					"name" : "HELPSTRING",
-					"value" : "Flags used by the linker during the creation of static libraries during all build types."
+					"value" : "Flags used by the archiver during the creation of static libraries during all build types."
 				}
 			],
 			"type" : "STRING",
@@ -1275,7 +1327,7 @@
 				},
 				{
 					"name" : "HELPSTRING",
-					"value" : "Flags used by the linker during the creation of static libraries during DEBUG builds."
+					"value" : "Flags used by the archiver during the creation of static libraries during DEBUG builds."
 				}
 			],
 			"type" : "STRING",
@@ -1291,7 +1343,7 @@
 				},
 				{
 					"name" : "HELPSTRING",
-					"value" : "Flags used by the linker during the creation of static libraries during MINSIZEREL builds."
+					"value" : "Flags used by the archiver during the creation of static libraries during MINSIZEREL builds."
 				}
 			],
 			"type" : "STRING",
@@ -1307,7 +1359,7 @@
 				},
 				{
 					"name" : "HELPSTRING",
-					"value" : "Flags used by the linker during the creation of static libraries during RELEASE builds."
+					"value" : "Flags used by the archiver during the creation of static libraries during RELEASE builds."
 				}
 			],
 			"type" : "STRING",
@@ -1323,7 +1375,7 @@
 				},
 				{
 					"name" : "HELPSTRING",
-					"value" : "Flags used by the linker during the creation of static libraries during RELWITHDEBINFO builds."
+					"value" : "Flags used by the archiver during the creation of static libraries during RELWITHDEBINFO builds."
 				}
 			],
 			"type" : "STRING",
@@ -1499,7 +1551,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "[opengl32][c ][v()]"
+			"value" : "[opengl32][ ][v()]"
 		},
 		{
 			"name" : "FREETYPE_INCLUDE_DIR_freetype2",
@@ -1515,7 +1567,7 @@
 				}
 			],
 			"type" : "PATH",
-			"value" : "D:/Napier/Software Engineering Methods/RuneSiege/lib/SFML/extlibs/headers/freetype2"
+			"value" : "D:/GameProjects/RuneSiege/lib/SFML/extlibs/headers/freetype2"
 		},
 		{
 			"name" : "FREETYPE_INCLUDE_DIR_ft2build",
@@ -1531,7 +1583,7 @@
 				}
 			],
 			"type" : "PATH",
-			"value" : "D:/Napier/Software Engineering Methods/RuneSiege/lib/SFML/extlibs/headers/freetype2"
+			"value" : "D:/GameProjects/RuneSiege/lib/SFML/extlibs/headers/freetype2"
 		},
 		{
 			"name" : "FREETYPE_LIBRARY",
@@ -1547,7 +1599,7 @@
 				}
 			],
 			"type" : "FILEPATH",
-			"value" : "D:/Napier/Software Engineering Methods/RuneSiege/lib/SFML/extlibs/libs-msvc-universal/x64/freetype.lib"
+			"value" : "D:/GameProjects/RuneSiege/lib/SFML/extlibs/libs-msvc-universal/x64/freetype.lib"
 		},
 		{
 			"name" : "HAVE_SIZEOF_VOID_PTR",
@@ -1639,7 +1691,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "D:/Napier/Software Engineering Methods/RuneSiege/out/build/x64-Debug"
+			"value" : "D:/GameProjects/RuneSiege/out/build/x64-Debug"
 		},
 		{
 			"name" : "RuneSiege_IS_TOP_LEVEL",
@@ -1663,7 +1715,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "D:/Napier/Software Engineering Methods/RuneSiege"
+			"value" : "D:/GameProjects/RuneSiege"
 		},
 		{
 			"name" : "SFML_BINARY_DIR",
@@ -1675,7 +1727,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "D:/Napier/Software Engineering Methods/RuneSiege/out/build/x64-Debug/lib/SFML"
+			"value" : "D:/GameProjects/RuneSiege/out/build/x64-Debug/lib/SFML"
 		},
 		{
 			"name" : "SFML_BUILD_AUDIO",
@@ -1819,7 +1871,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "D:/Napier/Software Engineering Methods/RuneSiege/lib/SFML"
+			"value" : "D:/GameProjects/RuneSiege/lib/SFML"
 		},
 		{
 			"name" : "SFML_USE_STATIC_STD_LIBS",
@@ -1879,7 +1931,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "D:/Napier/Software Engineering Methods/RuneSiege/out/install/x64-Debug"
+			"value" : "D:/GameProjects/RuneSiege/out/install/x64-debug"
 		},
 		{
 			"name" : "sfml-graphics_LIB_DEPENDS",

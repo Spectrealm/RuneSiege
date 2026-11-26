@@ -2,6 +2,37 @@
 	"configurations" : 
 	[
 		{
+			"abstractTargets" : 
+			[
+				{
+					"directoryIndex" : 6,
+					"id" : "Freetype::@05826a7f30b7c69d94d4",
+					"jsonFile" : "target-Freetype-Debug-56ca9b29528b48ba2ccb.json",
+					"name" : "Freetype",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 5,
+					"id" : "OpenGL::@662453be02e81ddd067b",
+					"jsonFile" : "target-OpenGL-Debug-adeff03983ddcc02b6f6.json",
+					"name" : "OpenGL",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 5,
+					"id" : "OpenGL::GL::@662453be02e81ddd067b",
+					"jsonFile" : "target-OpenGL__GL-Debug-d33df04d758fde5c3ce3.json",
+					"name" : "OpenGL::GL",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 5,
+					"id" : "OpenGL::GLU::@662453be02e81ddd067b",
+					"jsonFile" : "target-OpenGL__GLU-Debug-0408e62cbd0eca8d4868.json",
+					"name" : "OpenGL::GLU",
+					"projectIndex" : 1
+				}
+			],
 			"directories" : 
 			[
 				{
@@ -11,7 +42,7 @@
 						1
 					],
 					"hasInstallRule" : true,
-					"jsonFile" : "directory-.-Debug-d0094a50bb2071803777.json",
+					"jsonFile" : "directory-.-Debug-f040eec181a89de70dbe.json",
 					"minimumCMakeVersion" : 
 					{
 						"string" : "3.21"
@@ -30,7 +61,7 @@
 						2
 					],
 					"hasInstallRule" : true,
-					"jsonFile" : "directory-lib.SFML-Debug-8656469262f5ca16211d.json",
+					"jsonFile" : "directory-lib.SFML-Debug-451db168159f66e717eb.json",
 					"minimumCMakeVersion" : 
 					{
 						"string" : "3.7.2"
@@ -49,7 +80,7 @@
 						6
 					],
 					"hasInstallRule" : true,
-					"jsonFile" : "directory-lib.SFML.src.SFML-Debug-e59cc0e36826b6c31c40.json",
+					"jsonFile" : "directory-lib.SFML.src.SFML-Debug-d97847e8f2bd2b47990a.json",
 					"minimumCMakeVersion" : 
 					{
 						"string" : "3.7.2"
@@ -61,7 +92,7 @@
 				{
 					"build" : "lib/SFML/src/SFML/System",
 					"hasInstallRule" : true,
-					"jsonFile" : "directory-lib.SFML.src.SFML.System-Debug-d859747fd365d7374d3f.json",
+					"jsonFile" : "directory-lib.SFML.src.SFML.System-Debug-acb14b74cf789b6041fb.json",
 					"minimumCMakeVersion" : 
 					{
 						"string" : "3.7.2"
@@ -77,7 +108,7 @@
 				{
 					"build" : "lib/SFML/src/SFML/Main",
 					"hasInstallRule" : true,
-					"jsonFile" : "directory-lib.SFML.src.SFML.Main-Debug-47f48ab530187f349339.json",
+					"jsonFile" : "directory-lib.SFML.src.SFML.Main-Debug-c20c608c4a49e0ba1ba0.json",
 					"minimumCMakeVersion" : 
 					{
 						"string" : "3.7.2"
@@ -91,9 +122,15 @@
 					]
 				},
 				{
+					"abstractTargetIndexes" : 
+					[
+						1,
+						2,
+						3
+					],
 					"build" : "lib/SFML/src/SFML/Window",
 					"hasInstallRule" : true,
-					"jsonFile" : "directory-lib.SFML.src.SFML.Window-Debug-4e853729588a699d6222.json",
+					"jsonFile" : "directory-lib.SFML.src.SFML.Window-Debug-4a4f8045d6027209b946.json",
 					"minimumCMakeVersion" : 
 					{
 						"string" : "3.7.2"
@@ -107,9 +144,13 @@
 					]
 				},
 				{
+					"abstractTargetIndexes" : 
+					[
+						0
+					],
 					"build" : "lib/SFML/src/SFML/Graphics",
 					"hasInstallRule" : true,
-					"jsonFile" : "directory-lib.SFML.src.SFML.Graphics-Debug-c61f2d56c1c23f69888e.json",
+					"jsonFile" : "directory-lib.SFML.src.SFML.Graphics-Debug-e5bad0d8f8f366fc6266.json",
 					"minimumCMakeVersion" : 
 					{
 						"string" : "3.7.2"
@@ -142,6 +183,13 @@
 					]
 				},
 				{
+					"abstractTargetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3
+					],
 					"directoryIndexes" : 
 					[
 						1,
@@ -167,35 +215,35 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "RuneSiege::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-RuneSiege-Debug-a02e2f9c6f59ff87e7ef.json",
+					"jsonFile" : "target-RuneSiege-Debug-83bcd9fc0fcd377941ce.json",
 					"name" : "RuneSiege",
 					"projectIndex" : 0
 				},
 				{
 					"directoryIndex" : 6,
 					"id" : "sfml-graphics::@05826a7f30b7c69d94d4",
-					"jsonFile" : "target-sfml-graphics-Debug-907c79dfadace4cb06d2.json",
+					"jsonFile" : "target-sfml-graphics-Debug-605ec4b6b8856f0afbf0.json",
 					"name" : "sfml-graphics",
 					"projectIndex" : 1
 				},
 				{
 					"directoryIndex" : 4,
 					"id" : "sfml-main::@4d6cc2d9f74f742f1a09",
-					"jsonFile" : "target-sfml-main-Debug-76bd1e70f3448209fa49.json",
+					"jsonFile" : "target-sfml-main-Debug-9efa81a4f24650e6a10a.json",
 					"name" : "sfml-main",
 					"projectIndex" : 1
 				},
 				{
 					"directoryIndex" : 3,
 					"id" : "sfml-system::@a0857d3fa2d27435d485",
-					"jsonFile" : "target-sfml-system-Debug-4c552cf1f48be5550216.json",
+					"jsonFile" : "target-sfml-system-Debug-534dda89d234bb3048a8.json",
 					"name" : "sfml-system",
 					"projectIndex" : 1
 				},
 				{
 					"directoryIndex" : 5,
 					"id" : "sfml-window::@662453be02e81ddd067b",
-					"jsonFile" : "target-sfml-window-Debug-ff525bf5fdeac603c50f.json",
+					"jsonFile" : "target-sfml-window-Debug-6d9832281c0fcea9cb00.json",
 					"name" : "sfml-window",
 					"projectIndex" : 1
 				}
@@ -205,12 +253,12 @@
 	"kind" : "codemodel",
 	"paths" : 
 	{
-		"build" : "D:/Napier/Software Engineering Methods/RuneSiege/out/build/x64-Debug",
-		"source" : "D:/Napier/Software Engineering Methods/RuneSiege"
+		"build" : "D:/GameProjects/RuneSiege/out/build/x64-Debug",
+		"source" : "D:/GameProjects/RuneSiege"
 	},
 	"version" : 
 	{
 		"major" : 2,
-		"minor" : 8
+		"minor" : 10
 	}
 }
