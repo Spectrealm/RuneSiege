@@ -81,7 +81,7 @@ class Game1
 		return card;
 	}
 
-
+	
 public:
 	void Run()
 	{
@@ -97,6 +97,8 @@ public:
 
 private:
 	// Variables
+	int moves = 0;
+	std::string message;
 	std::vector<int> hands[2]; 	// rune IDs in each player's hand
 	Player turn = Blue; // Keeps track of the turns
 	int selected = -1;	// the position the player selected & a -1 means no selection.
@@ -112,7 +114,8 @@ private:
 		window.create(sf::VideoMode(1920, 1080), "Rune Siege",
 			sf::Style::Titlebar | sf::Style::Close);
 		window.setFramerateLimit(60);
-		hands[Blue] = { 0, 1, 2, 3, 4, 5, 6, 7, 8 };
+		window.setKeyRepeatEnabled(false);
+		StartMatch();
 	}
 
 
@@ -139,18 +142,23 @@ private:
 			sf::Vector2i pixel(event.mouseButton.x, event.mouseButton.y);
 			Click(window.mapPixelToCoords(pixel));
 		}
+
+		if (event.type == sf::Event::KeyPressed)
+		{
+			if (event.key.code == sf::Keyboard::R) StartMatch();
+		}
 	}
 
 
 	// Handles the visuals on screen
 	void Draw()
 	{
-		window.clear(sf::Color(20, 30, 40));
-		Text("Rune Siege", 30, 20, 40);		
-		DrawBoard();
-		DrawHand();
+		window.clear(sf::Color(20, 28, 38));
+		DrawMatch();
+		Text("R: quick match", 22, 685, 15);
 		window.display();
 	}
+
 
 
 	void Text(std::string words, float x, float y, int size = 18)
@@ -237,13 +245,102 @@ private:
 
 	void Click(sf::Vector2f mouse)
 	{
+		if (moves == 9) return;
 		int card = CardAt(mouse);
 		if (card >= 0)
 		{
 			selected = card;
 			return;
 		}
+		for (int row = 0; row < 3; ++row)
+		{
+			for (int col = 0; col < 3; ++col)
+			{
+				if (BoardSquare(row, col).contains(mouse))
+				{
+					Place(row, col);
+					return;
+				}
+			}
+		}
 	}
+
+	void ClearBoard()
+	{
+		for (int row = 0; row < 3; ++row)
+		{
+			for (int column = 0; column < 3; ++column)
+				board[row][column] = Cell{};
+		}
+		turn = Blue;
+		selected = -1;
+		moves = 0;
+	}
+	void StartMatch()
+	{
+		ClearBoard();
+		hands[Blue] = { 0, 1, 2, 3, 4, 5, 6, 7, 8 };
+		hands[Red] = { 13, 12, 11, 10, 9, 8, 7, 6, 5 };
+		message = "Choose a card, then an empty square.";
+	}
+
+	void DrawMatch()
+	{
+		std::string score = "Blue " + std::to_string(Score(Blue));
+		score += " Red " + std::to_string(Score(Red));
+		Text(score, 266, 20, 24);
+		DrawBoard();
+		Text(message, 28, 455);
+		if (moves < 9)
+		{
+			if (turn == Blue) Text("Blue's hand", 28, 500);
+			else Text("Red's hand", 28, 500);
+			DrawHand();
+		}
+	}
+
+	void SwitchTurn()
+	{
+		if (turn == Blue)
+			turn = Red;
+		else
+			turn = Blue;
+	}
+
+	int Score(Player team)
+	{
+		int score = 0;
+		for (int row = 0; row < 3; ++row)
+		{
+			for (int column = 0; column < 3; ++column)
+			{
+				const Cell& cell = board[row][column];
+				if (cell.rune != -1 && cell.owner == team)
+					++score;
+			}
+		}
+		return score;
+	}
+	void Place(int row, int column)
+	{
+		if (selected < 0 || moves == 9) return;
+		if (board[row][column].rune >= 0) return;
+		std::vector<int>& hand = hands[turn];
+		board[row][column] = { hand[selected], turn };
+		hand.erase(hand.begin() + selected);
+		selected = -1;
+		++moves;
+		SwitchTurn();
+		if (moves == 9)
+		{
+			message = "Draw";
+			if (Score(Blue) > Score(Red)) message = "Blue wins";
+			if (Score(Red) > Score(Blue)) message = "Red wins";
+		}
+	}
+
+
+
 };
 
 // Starts the game
