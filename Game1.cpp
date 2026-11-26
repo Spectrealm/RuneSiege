@@ -184,9 +184,14 @@ private:
 				Cell cell = board[row][col];
 				if (cell.rune >= 0)
 				{
-					tile.setFillColor(sf::Color(40, 90, 130));
+					sf::Color edge(118, 197, 255);
+					tile.setFillColor(sf::Color(40, 85, 134));
 					if (cell.owner == Red)
-						tile.setFillColor(sf::Color(130, 60, 60));
+					{
+						edge = sf::Color(255, 150, 134);
+						tile.setFillColor(sf::Color(129, 57, 57));
+					}
+					DrawSpikes(square, runes[cell.rune], edge);
 				}
 				window.draw(tile);
 				if (cell.rune >= 0)
@@ -220,6 +225,67 @@ private:
 			Text(Values(runes[id]), 270, 490);
 		}
 	}
+
+	void DrawEdge(int count, float x, float y, int angle, sf::Color color)
+	{
+		sf::ConvexShape tooth(3);
+		tooth.setPoint(0, { -6.5f, 0 });
+		tooth.setPoint(1, { 0, -12 });
+		tooth.setPoint(2, { 6.5f, 0 });
+		tooth.setRotation(float(angle));
+		tooth.setFillColor(color);
+		int firstSlot = (7 - count) / 2;
+		for (int i = 0; i < count; ++i)
+		{
+			float offset = (firstSlot + i) * 14.f;
+			if (angle == 0 || angle == 180)
+				tooth.setPosition(x + offset, y);
+			else
+				tooth.setPosition(x, y + offset);
+			window.draw(tooth);
+		}
+	}
+
+
+	void DrawSpikes(sf::FloatRect square, const Rune& rune, sf::Color color)
+	{
+		float x = square.left;
+		float y = square.top;
+		DrawEdge(rune.top, x + 10, y, 0, color);
+		DrawEdge(rune.right, x + square.width, y + 17, 90, color);
+		DrawEdge(rune.bottom, x + 17, y + square.height, 180, color);
+		DrawEdge(rune.left, x, y + 10, 270, color);
+	}
+
+	void Capture(int row, int column)
+	{
+		const Rune& played = runes[board[row][column].rune];
+		if (row > 0)
+		{
+			Cell& above = board[row - 1][column];
+			if (above.rune >= 0 && played.top > runes[above.rune].bottom)
+				above.owner = turn;
+		}
+		if (column < 2)
+		{
+			Cell& right = board[row][column + 1];
+			if (right.rune >= 0 && played.right > runes[right.rune].left)
+				right.owner = turn;
+		}
+		if (row < 2)
+		{
+			Cell& below = board[row + 1][column];
+			if (below.rune >= 0 && played.bottom > runes[below.rune].top)
+				below.owner = turn;
+		}
+		if (column > 0)
+		{
+			Cell& left = board[row][column - 1];
+			if (left.rune >= 0 && played.left > runes[left.rune].right)
+				left.owner = turn;
+		}
+	}
+
 
 
 	bool HandCardContains(int index, sf::Vector2f mouse)
@@ -330,6 +396,7 @@ private:
 		hand.erase(hand.begin() + selected);
 		selected = -1;
 		++moves;
+		Capture(row, column);
 		SwitchTurn();
 		if (moves == 9)
 		{
