@@ -1,0 +1,42 @@
+Unicode true
+Name "Rune Siege"
+OutFile "${SETUP_EXE}"
+InstallDir "$LOCALAPPDATA\Programs\Rune Siege"
+InstallDirRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\RuneSiege" "InstallLocation"
+RequestExecutionLevel user
+SetCompressor /SOLID lzma
+
+!include "MUI2.nsh"
+!include "x64.nsh"
+!insertmacro MUI_PAGE_DIRECTORY
+!insertmacro MUI_PAGE_INSTFILES
+!insertmacro MUI_UNPAGE_CONFIRM
+!insertmacro MUI_UNPAGE_INSTFILES
+!insertmacro MUI_LANGUAGE "English"
+
+Function .onInit
+  ${IfNot} ${RunningX64}
+    MessageBox MB_ICONSTOP "Rune Siege requires Windows x64."
+    Abort
+  ${EndIf}
+  SetRegView 64
+FunctionEnd
+
+Section "Install"
+@install_files@  SetOutPath "$INSTDIR"
+  WriteUninstaller "$INSTDIR\Uninstall.exe"
+  CreateShortcut "$SMPROGRAMS\Rune Siege.lnk" "$INSTDIR\RuneSiege.exe"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\RuneSiege" "DisplayName" "Rune Siege"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\RuneSiege" "DisplayVersion" "@CPACK_PACKAGE_VERSION@"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\RuneSiege" "InstallLocation" "$INSTDIR"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\RuneSiege" "UninstallString" '"$INSTDIR\Uninstall.exe"'
+SectionEnd
+
+Section "Uninstall"
+  SetRegView 64
+@uninstall_files@  Delete "$INSTDIR\Uninstall.exe"
+  Delete "$SMPROGRAMS\Rune Siege.lnk"
+  DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\RuneSiege"
+  SetOutPath "$TEMP"
+  RMDir "$INSTDIR"
+SectionEnd
