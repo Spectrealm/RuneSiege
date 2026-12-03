@@ -10,7 +10,7 @@ void GameAudio::Load(const std::filesystem::path& folder)
     };
     for (std::size_t i = 0; i < effect_count; ++i)
     {
-        // Stop using the old sound data before loading over it.
+        // Detach the old sound before reloading.
         sounds[i].resetBuffer();
         if (buffers[i].loadFromFile((folder / files[i]).string()))
             sounds[i].setBuffer(buffers[i]);

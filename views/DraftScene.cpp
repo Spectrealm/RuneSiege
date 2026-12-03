@@ -5,7 +5,7 @@
 
 namespace
 {
-    // Start a little higher than the board screen to fit two full hands below the catalogue.
+    // Leave room for both hands below the draft grid.
     const float headerTop = Parameters::panel_padding;
     const float catalogueTop = headerTop + Parameters::label_height + Parameters::panel_gap;
     const float infoLeft = Parameters::screen_width - Parameters::screen_margin - Parameters::info_width;
@@ -30,6 +30,7 @@ void DraftScene::load()
     const float size = spacing - 2 * Parameters::panel_gap;
     const float left = Parameters::screen_margin + (draftWidth - columns * spacing) / 2 + Parameters::panel_gap;
     const float top = catalogueTop + Parameters::panel_gap;
+
     for (int slot = 0; slot < count; ++slot)
     {
         float x = left + (slot % columns) * spacing;
@@ -63,12 +64,15 @@ void DraftScene::right_click()
     game.OpenMenu();
 }
 
+
 void DraftScene::render()
 {
     draw_background();
+
     const float headerWidth = (draftWidth - 2 * Parameters::panel_gap) / 3;
     sf::FloatRect header(Parameters::screen_margin, headerTop, headerWidth, Parameters::label_height);
     game.DrawLabel(game.TeamName(game.turn) + " picks", header);
+
     for (Player team : {Blue, Red})
     {
         header.left += header.width + Parameters::panel_gap;
@@ -78,18 +82,21 @@ void DraftScene::render()
         game.DrawLabel(game.TeamName(team) + "  " + picks + "   Legendary  " + legendary,
                        header, Parameters::small_text_size);
     }
+
     sf::RenderWindow& window = Renderer::get_window();
     sf::Vector2f mouse = window.mapPixelToCoords(sf::Mouse::getPosition(window));
     game.DrawButton("Menu", menuButton, mouse);
+
     for (const Choice& choice : choices)
     {
         if (!game.CanPickDraftRune(choice.runeId))
             continue;
-        // Show the frames and spikes in the colour of the team making this pick.
+        // Preview each rune in the current team's colour.
         Card preview(choice.runeId, game.turn);
         preview.bounds = choice.box;
         preview.DrawRune(game.runeArt[choice.runeId], game.teamStone[game.turn], false);
     }
+
     int id = CatalogueRuneAt(mouse);
     int blueIndex = game.HandCardAt(Blue, mouse, blueHandTop);
     int redIndex = game.HandCardAt(Red, mouse);

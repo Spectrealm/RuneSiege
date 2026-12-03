@@ -21,7 +21,7 @@ Fire::Fire()
     settings.gravity = {0, 1.15f}; // Box2D uses upwards as positive y.
     world = b2CreateWorld(&settings);
 
-    // An invisible circle follows the mouse and pushes the embers out of its way.
+    // A hidden circle lets the mouse push the embers.
     b2BodyDef mouse = b2DefaultBodyDef();
     mouse.type = b2_kinematicBody;
     mouse.isEnabled = false;
@@ -40,7 +40,7 @@ Fire::~Fire()
 
 void Fire::Update(float dt, sf::FloatRect view, sf::Vector2f mouse, bool mouseInside)
 {
-    // Run physics in fixed steps. Cap the catch-up time when a frame is slow.
+    // Use fixed physics steps and cap catch-up after slow frames.
     timeToSimulate += std::min(dt, maxFrameTime);
     int steps = static_cast<int>(timeToSimulate / physicsStep);
     if (steps == 0)
@@ -48,6 +48,7 @@ void Fire::Update(float dt, sf::FloatRect view, sf::Vector2f mouse, bool mouseIn
 
     float secondsSimulated = steps * physicsStep;
     MoveCursor(mouse, mouseInside, secondsSimulated);
+
     for (int i = 0; i < steps; ++i)
     {
         if (embers.size() < emberLimit)
@@ -63,7 +64,7 @@ void Fire::Update(float dt, sf::FloatRect view, sf::Vector2f mouse, bool mouseIn
         if (embers[i].timeLeft <= 0)
         {
             b2DestroyBody(embers[i].body);
-            // Move the last ember into this slot before dropping the old slot.
+            // Fill the gap with the last ember.
             embers[i] = embers.back();
             embers.pop_back();
         }
@@ -135,7 +136,7 @@ void Fire::MoveCursor(sf::Vector2f mouse, bool inside, float seconds)
         return;
     }
 
-    // Move the circle towards the mouse so it can push embers on the way.
+    // Move the circle so it pushes embers along the way.
     b2Body_SetLinearVelocity(cursor, {movement.x / seconds, movement.y / seconds});
 }
 

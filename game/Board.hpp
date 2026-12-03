@@ -7,7 +7,7 @@
 enum class AttackResult { None, ShieldBroken, RunesBeaten };
 enum class DefeatResult { None, Captured, Destroyed };
 
-// Keeps the nine board squares and runs fights between the runes on them.
+// Holds the board squares and handles attacks.
 class Board
 {
 public:
@@ -33,7 +33,7 @@ public:
     // Give the rune a number it keeps even if it changes team or evolves.
     int Place(const Card& card, int row, int col);
 
-    // Find the actual board card by placement number. Return nullptr if the card is gone.
+    // Find the rune by number. Return nullptr if it is gone.
     Card* FindCard(int number);
 
     // A summon picks from these squares. x is the column and y is the row.
@@ -59,7 +59,7 @@ public:
 private:
     sf::Vector2f center;
     Card cards[Parameters::board_size][Parameters::board_size];
-    // Keep counting after a rune is removed so two runes never share a number.
+    // Keep counting when a rune is removed.
     int lastCardNumber = 0;
     // Remember the attacker and its team. The defeated squares stay here until ResolveBeaten runs.
     int attackingCard = 0;

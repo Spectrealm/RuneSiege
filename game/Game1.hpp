@@ -11,13 +11,13 @@
 #include <string>
 #include <vector>
 
-// While a rune attacks or evolves, the player waits. PickCard is when they can play again.
+// Players can click a rune during PickCard.
 enum class TurnPhase { PickCard, ResolveMove, EndTurn, StartTurn, Finished };
 // A trigger tells the game what to do next, such as attack or spawn a rune.
 enum class TriggerType { OnPlaced, Attack, ResolveBeaten, SpawnCard, EvolveCards };
 
-// Use the card number to find a placed rune again. It may have moved since this trigger was added.
-// For a spawn, runeId and team tell us what to create and who owns it.
+// Use the card number to find a rune even if it moved.
+// Spawns also need a rune ID and team.
 struct Trigger
 {
     TriggerType type;
@@ -55,7 +55,7 @@ private:
     // The board sits above the middle so there is room for the hand underneath.
     Board board{Parameters::screen_width / 2, Parameters::content_top + Parameters::board_panel_size / 2};
     bool draftedMatch = false;
-    // Each team has its own hand. Picking adds a card and playing takes it out.
+    // One hand for each team.
     std::vector<Card> hands[2];
     Player turn = Blue;
     int selectedHandIndex = -1; // Which slot the player clicked. -1 means they have not picked one.

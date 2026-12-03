@@ -4,8 +4,7 @@
 #include <algorithm>
 #include <cstdlib>
 
-// Keep these rows in RuneId order. Spike counts go top, right, bottom, left.
-// Two strong sides next to each other make a good corner rune.
+// Keep the list in RuneId order. Spikes go top, right, bottom, left.
 const Rune RuneCatalogue::runes[RuneCount] = {
     {"Egg", "egg.png", {0, 0, 0, 0}, false, Ability::None, "Evolution",
      "Egg hatches into Hydra after two turns, counting the turn you play it. Hydra then attacks.", Hydra},
@@ -143,7 +142,7 @@ int Card::SpikeTotal(Side side) const
 
 int Card::Spikes(Side side) const
 {
-    // Purple spikes can show a negative value on screen. An attack treats it as zero.
+    // Negative spikes count as zero in combat.
     return std::clamp(SpikeTotal(side), 0, Parameters::max_spikes);
 }
 
@@ -177,16 +176,17 @@ void Card::DrawRune(const sf::Texture& artwork, const sf::Texture& stone, bool s
         spikes = sf::Color(255, 150, 134);
         fill = sf::Color(130, 60, 60);
     }
-    // Draw the spikes first so the stone covers their bases. Use a solid fill if the frame is missing.
+
+    // Draw the stone over the base of the spikes.
     DrawSpikes(spikes);
     if (stone.getSize().x > 0)
         DrawImage(stone, bounds);
     else
         Draw(fill);
-    // Lighten the stone when selected. Draw the picture on top to keep its colours.
+
+    // Highlight the stone before drawing the portrait.
     if (selected)
         Draw(sf::Color(255, 255, 255, 65));
-    // The team's transparent PNGs share the same canvas as the frames.
     DrawImage(artwork, bounds);
 }
 
@@ -227,7 +227,7 @@ bool Card::EvolveIfReady()
     if (nextRune < 0 || turnEnds < 2)
         return false;
 
-    // Treat the new spikes as buffs so Vampire can steal them later.
+    // Extra spikes from evolution are buffs Vampire can steal.
     const Rune& next = RuneCatalogue::runes[nextRune];
     for (Side side : {Top, Right, Bottom, Left})
         addedSpikes[side] += next.spikes[side] - previous.spikes[side];
@@ -258,6 +258,7 @@ void Card::DrawEdge(Side side, float x, float y,
 
     int base = BaseSpikes(side);
     float scale = bounds.width / Parameters::spike_reference_size;
+
     sf::ConvexShape spike(3);
     spike.setPoint(0, {-6.5f, 0});
     spike.setPoint(1, {0, -Parameters::card_spike_depth});
@@ -267,7 +268,7 @@ void Card::DrawEdge(Side side, float x, float y,
     // Purple spikes show how far an edge is below zero.
     spike.setFillColor(total < 0 ? sf::Color(184, 120, 235) : color);
 
-    // Start closer to the middle of the edge when there are fewer spikes to draw.
+    // Centre the spikes along the edge.
     int firstSlot = (Parameters::max_spikes - count) / 2;
     for (int i = 0; i < count; ++i)
     {

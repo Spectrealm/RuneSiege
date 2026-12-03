@@ -47,7 +47,7 @@ namespace RuneCatalogue
     std::vector<int> StartingRuneIds();
 }
 
-// Card inherits a rectangle and basic drawing from Sprite. It adds rune details, team and abilities.
+// A rune adds its team and abilities to the base sprite.
 class Card : public Sprite
 {
 public:
@@ -62,7 +62,7 @@ public:
     bool paired = false;
     int spawnedBy = 0; // A Farmer's placement number lets it find its own Hay Bale.
 
-    // Board uses a default card to represent an empty square. Its placement number starts at zero.
+    // Card number zero marks an empty square.
     Card() = default;
 
     Card(int type, Player owner);
@@ -90,7 +90,7 @@ public:
     // Count both players' turns. Egg counts the turn it was played and the following turn.
     void OnTurnEnded();
 
-    // After two turn ends, swap in the new rune type. Keep the card's team and board number.
+    // Evolve after two turn ends. Keep the team and card number.
     bool EvolveIfReady();
 
 private:

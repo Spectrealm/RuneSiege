@@ -13,7 +13,7 @@ Board::Board(float centerX, float centerY) : center(centerX, centerY)
 
 sf::FloatRect Board::Square(int row, int col) const
 {
-    // Centre the whole grid, then move to the requested row and column.
+    // Use the grid's top-left corner to lay out each square.
     float size = Parameters::card_size;
     float gap = Parameters::card_gap;
     float total = Parameters::board_grid_size;
@@ -44,6 +44,7 @@ void Board::Draw(std::vector<const Card*>& drawList, const sf::Texture& neutralS
         {
             Card& card = cards[row][col];
             card.bounds = Square(row, col);
+
             if (card.cardNumber == 0)
             {
                 if (neutralStone.getSize().x > 0)
@@ -67,6 +68,7 @@ void Board::Clear()
     for (auto& row : cards)
         for (Card& card : row)
             card = Card{};
+
     lastCardNumber = 0;
     attackingCard = 0;
     beaten.clear();
@@ -93,7 +95,7 @@ int Board::Score(Player player) const
 
 int Board::Place(const Card& card, int row, int col)
 {
-    // Give each played card its own number so a waiting ability can find it later.
+    // Queued effects use this number to find the rune.
     cards[row][col] = card;
     ++lastCardNumber;
     cards[row][col].cardNumber = lastCardNumber;
@@ -135,7 +137,8 @@ AttackResult Board::Attack(int number, bool justPlaced)
     const bool canAttackHayBales = card.runeId == Farmer || card.runeId == WealthyFarmer ||
                                   ability == Ability::DestroyBeaten;
     bool shieldBroken = false;
-    // Check one direction at a time. Save any beaten runes so they can change together later.
+
+    // Record defeats first and apply them together later.
     for (Side side : {Top, Right, Bottom, Left})
     {
         int squaresToCheck = 1;
@@ -148,8 +151,9 @@ AttackResult Board::Attack(int number, bool justPlaced)
             Card* enemy = CardInSquare(target);
             if (!enemy || enemy->team == card.team)
                 continue;
+
             const bool demonHit = firstHitWins && ability == Ability::DemonMight;
-            // Most runes skip bales. Farmers can claim them, and Glutton or Demon Overlord can destroy them.
+            // Farmers can take bales. Glutton and Demon Overlord can destroy them.
             if (enemy->runeId == HayBale && !canAttackHayBales && !demonHit)
                 continue;
 
@@ -158,17 +162,20 @@ AttackResult Board::Attack(int number, bool justPlaced)
             firstHitWins = false;
             if (!won)
                 continue;
+
             if (enemy->shield)
             {
                 enemy->shield = false;
                 shieldBroken = true;
                 continue;
             }
+
             if (demonHit)
                 enemy->destroyed = true;
             beaten.push_back(target);
         }
     }
+
     if (!beaten.empty())
         return AttackResult::RunesBeaten;
     return shieldBroken ? AttackResult::ShieldBroken : AttackResult::None;
@@ -220,18 +227,19 @@ bool Board::TakeBuffs(int number)
     return tookBuff;
 }
 
+
 DefeatResult Board::ResolveBeaten()
 {
     if (beaten.empty())
         return DefeatResult::None;
 
-    // Give the attacker a chance to react first. Glutton marks every rune it beats for removal.
+    // The attacker reacts first. Glutton marks beaten runes for removal.
     Card* attacker = FindCard(attackingCard);
     if (attacker != nullptr)
         for (sf::Vector2i square : beaten)
             attacker->OnBeat(cards[square.y][square.x]);
 
-    // Let all placed runes react while they are still in their squares. Death can react to its own defeat.
+    // All runes react before any are removed, including a defeated Death.
     for (auto& row : cards)
     {
         for (const Card& card : row)
@@ -243,7 +251,7 @@ DefeatResult Board::ResolveBeaten()
         }
     }
 
-    // Apply all the results together once the runes have reacted.
+    // Remove or capture the beaten runes.
     int removed = 0;
     for (sf::Vector2i square : beaten)
     {
@@ -256,6 +264,7 @@ DefeatResult Board::ResolveBeaten()
         else
             card.team = attackingTeam;
     }
+
     beaten.clear();
     GiveRemovalBuffs(removed);
     RefreshBuddies();
@@ -285,7 +294,7 @@ std::vector<int> Board::EvolveReadyCards(int& replacedBales)
         }
     }
 
-    // The lowest card number was placed first, so it attacks first after evolving.
+    // Evolved runes attack in the order they were played.
     std::sort(evolved.begin(), evolved.end());
     for (int number : evolved)
     {

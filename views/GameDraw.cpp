@@ -12,7 +12,7 @@ sf::FloatRect Game1::HandBox(Player team, int index, float top) const
             size, size};
 }
 
-// Check the boxes we drew. -1 means the mouse missed the hand.
+// Hit-test the same rectangles used to draw the cards.
 int Game1::HandCardAt(Player team, sf::Vector2f mouse, float top) const
 {
     for (int index = 0; index < int(hands[team].size()); ++index)
@@ -73,7 +73,7 @@ void Game1::DrawRuneInfo(const Card* card, sf::FloatRect panel, sf::FloatRect he
         row.top += row.height;
     }
 
-    // Add one word at a time. If it won't fit, draw the line and start a new one.
+    // Wrap the description when the next word won't fit.
     const unsigned size = Parameters::label_text_size;
     sf::Text text("", font, size);
     text.setPosition(panel.left + Parameters::panel_padding, row.top + Parameters::panel_gap);
@@ -103,7 +103,7 @@ void Game1::DrawRuneInfo(const Card* card, sf::FloatRect panel, sf::FloatRect he
     }
 }
 
-// Centre the visible letters inside the box. Shorten the font size if the label is too wide.
+// Centre the label and shrink it if needed.
 void Game1::CenteredText(const std::string& name, sf::FloatRect box, unsigned size,
                   sf::Color color)
 {

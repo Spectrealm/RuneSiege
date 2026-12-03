@@ -9,7 +9,7 @@
 
 std::filesystem::path PlayerSettings::FilePath()
 {
-    // Save in the Windows user's own folder, including when the game is installed in Program Files.
+    // Keep settings in the player's Windows profile.
     wchar_t* localAppData = nullptr;
     if (_wdupenv_s(&localAppData, nullptr, L"LOCALAPPDATA") != 0 || localAppData == nullptr)
         return {};
@@ -49,7 +49,7 @@ bool PlayerSettings::Save(const std::filesystem::path& path) const
     if (error)
         return false;
 
-    // Save to a temporary file first. If the write fails, the last good settings are still there.
+    // Write to a temporary file to protect the last saved settings.
     std::filesystem::path temporary = path;
     temporary += ".tmp-" + std::to_string(std::random_device{}());
     std::ofstream file(temporary);

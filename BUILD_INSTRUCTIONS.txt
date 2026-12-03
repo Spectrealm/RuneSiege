@@ -1,0 +1,23 @@
+Rune Siege 0.1.3
+Windows 11 x64
+
+Play
+Extract the ZIP. Open Windows-x64 and run RuneSiege.exe.
+
+Build
+Use Visual Studio 2022 with Desktop development with C++ and C++ CMake tools for Windows. You need CMake 3.22 or later and Ninja.
+
+In the x64 Native Tools Command Prompt for VS 2022, go to the extracted Source folder and run these commands.
+
+    cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_TRY_COMPILE_CONFIGURATION=Release
+    cmake --build build --target RuneSiege
+
+Run build\RuneSiege.exe.
+
+Included libraries
+SFML 2.6.2
+Box2D 3.1.1
+OpenAL Soft 1.18.1
+
+Source repository
+https://github.com/Spectrealm/RuneSiege

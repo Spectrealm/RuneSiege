@@ -10,12 +10,12 @@
 // Like LoadContent in MonoGame, load the shared font and images once before the game loop.
 bool Game1::LoadContent(const std::filesystem::path& gameFolder)
 {
-    // Try the fantasy font first and fall back to Segoe UI. Run needs a font to draw the screens.
+    // Use Segoe UI if the first font is missing.
     if (!font.loadFromFile("C:/Windows/Fonts/Gabriola.ttf") &&
         !font.loadFromFile("C:/Windows/Fonts/segoeui.ttf"))
         return false;
 
-    // Keep the portraits on their original transparent canvas so they line up with both rune frames.
+    // The portraits already line up with both frames.
     std::filesystem::path artFolder = gameFolder / "Art";
     wallTexture.loadFromFile((artFolder / "AWall.png").string());
     teamStone[Blue].loadFromFile((artFolder / "Runeblue.png").string());
@@ -41,7 +41,7 @@ void Game1::Run()
                       preferences.WindowStyle());
 }
 
-// Return to a clean menu. The engine activates the scene after input returns.
+// Reset the match before showing the menu.
 void Game1::OpenMenu()
 {
     ClearMatch();
@@ -49,7 +49,7 @@ void Game1::OpenMenu()
     GameSystem::set_active_scene(std::make_shared<MenuScene>(*this));
 }
 
-// Begin a new draft with empty hands and Blue as the first picker.
+// Blue picks first in the draft.
 void Game1::OpenDraft()
 {
     ClearMatch();
@@ -80,7 +80,7 @@ void Game1::Resize(sf::RenderWindow& window, unsigned width, unsigned height)
     sf::View view;
     view.setCenter(Parameters::screen_width / 2, Parameters::screen_height / 2);
 
-    // Expand the view horizontally for a wider window or vertically for a taller one so the whole layout fits.
+    // Give the layout more space horizontally or vertically.
     if (aspect > Parameters::screen_width / Parameters::screen_height)
         view.setSize(Parameters::screen_height * aspect, Parameters::screen_height);
     else
@@ -133,7 +133,7 @@ void Game1::ApplyWindowSettings(sf::VideoMode mode)
 
 // Draft and quick deal
 
-// The draft already lists starting runes. Check what this player can still pick.
+// Check the player's hand for duplicates and the Legendary limit.
 bool Game1::CanPickDraftRune(int id) const
 {
     if (!FitsLegendaryLimit(id, turn))
@@ -151,6 +151,7 @@ void Game1::DraftCard(int id)
 
     hands[turn].push_back(Card(id, turn));
     audio.Play(SoundEffect::Choose);
+
     if (hands[Blue].size() == Parameters::hand_size && hands[Red].size() == Parameters::hand_size)
     {
         OpenBoard();
@@ -179,8 +180,10 @@ void Game1::StartQuickMatch()
 {
     ClearMatch();
     draftedMatch = false;
+
     DealHand(Blue);
     DealHand(Red);
+
     OpenBoard();
 }
 
@@ -198,6 +201,7 @@ void Game1::DealHand(Player player)
 {
     std::vector<int> runeIds = RuneCatalogue::StartingRuneIds();
     std::shuffle(runeIds.begin(), runeIds.end(), random);
+
     for (int id : runeIds)
     {
         if (!FitsLegendaryLimit(id, player))
@@ -240,12 +244,12 @@ void Game1::SwitchTurn()
         turn = Blue;
 }
 
+
 // Board input and turn resolution
 
-// Click a card in the hand to select it, then click an empty board square to play it.
+// Select a rune or play it on an empty square.
 void Game1::ClickBoard(sf::Vector2f mouse)
 {
-    // A player can select and place a card once the current effects have finished.
     if (turnPhase != TurnPhase::PickCard)
         return;
 
@@ -261,7 +265,7 @@ void Game1::ClickBoard(sf::Vector2f mouse)
     if (selectedHandIndex < 0)
         return;
 
-    // SquareAt returns x as the column and y as the row. The board stores cards in row, column order.
+    // The mouse lookup gives column (x) and row (y).
     sf::Vector2i square = board.SquareAt(mouse);
     if (square.x < 0)
         return;
@@ -273,24 +277,27 @@ void Game1::ClickBoard(sf::Vector2f mouse)
         audio.Play(SoundEffect::Button);
         return;
     }
+
     PlayFromHand(square.y, square.x);
 }
 
-// Copy the rune to the board first. Once it is there, take it out of the player's hand.
+// Place the rune before removing it from the hand.
 void Game1::PlayFromHand(int row, int col)
 {
     std::vector<Card>& hand = hands[turn];
     const Card& card = hand[selectedHandIndex];
     druidExtraPlay = card.Details().ability == Ability::Freebie;
+
     PlaceRuneOnBoard(card, row, col);
     hand.erase(hand.begin() + selectedHandIndex);
+
     selectedHandIndex = -1;
     occupiedWarning = false;
     turnPhase = TurnPhase::ResolveMove;
     secondsSinceStep = 0.f;
 }
 
-// Played and summoned runes both get a turn to attack as soon as they reach the board.
+// Queue the attack after placing a played or summoned rune.
 void Game1::PlaceRuneOnBoard(const Card& card, int row, int col)
 {
     int cardNumber = board.Place(card, row, col);
@@ -298,7 +305,7 @@ void Game1::PlaceRuneOnBoard(const Card& card, int row, int col)
     waitingTriggers.push_front({TriggerType::OnPlaced, cardNumber});
 }
 
-// Count real time between steps so fast and slow PCs show the same pause.
+// Use elapsed time so pauses are the same on different PCs.
 void Game1::UpdateBoard(float dt)
 {
     if (turnPhase == TurnPhase::PickCard || turnPhase == TurnPhase::Finished)
@@ -327,9 +334,10 @@ void Game1::RunNextTurnStep()
 
     if (!waitingTriggers.empty())
     {
-        // Keep a copy so we can take it off the list before it adds any follow-up triggers.
+        // Take this action off the queue before it adds more.
         Trigger trigger = waitingTriggers.front();
         waitingTriggers.pop_front();
+
         if (RunTrigger(trigger))
             secondsSinceStep = 0.f;
         return;
@@ -368,6 +376,7 @@ void Game1::FinishMatch()
 {
     turnPhase = TurnPhase::Finished;
     audio.SetMusic(MusicTrack::None);
+
     // A tie has no victory sound.
     if (board.Score(Blue) != board.Score(Red))
         audio.Play(SoundEffect::Victory);
@@ -385,18 +394,20 @@ void Game1::EndTurn()
 void Game1::StartNextTurn()
 {
     SwitchTurn();
-    // A full board still gets its last evolution check, even if the incoming hand is empty.
+
+    // Check for evolutions on a full board, even with an empty hand.
     if (!board.Full() && hands[turn].empty())
     {
         FinishMatch();
         return;
     }
+
     turnPhase = TurnPhase::StartTurn;
     waitingTriggers.push_back({TriggerType::EvolveCards});
     secondsSinceStep = 0.f;
 }
 
-// Return true if this step needs a fresh pause before the next one runs.
+// True means the next effect should wait.
 bool Game1::RunTrigger(const Trigger& trigger)
 {
     switch (trigger.type)
@@ -429,7 +440,8 @@ bool Game1::OnCardPlaced(int cardNumber)
 
     Ability ability = card->Details().ability;
     bool spikesChanged = false;
-    // These abilities can change the spikes used in the attack below.
+
+    // Apply spike changes before the attack.
     if (ability == Ability::Empower)
     {
         Card* ally = board.FindCard(board.FirstAlly(cardNumber));
@@ -458,12 +470,14 @@ bool Game1::OnCardPlaced(int cardNumber)
         spawn.team = card->team;
         waitingTriggers.push_back(spawn);
     }
+
     if (ability == Ability::Inspire)
     {
         int ally = board.FirstAlly(cardNumber);
         if (ally != 0)
             waitingTriggers.push_back({TriggerType::Attack, ally});
     }
+
     return attackChangedBoard || spikesChanged;
 }
 
@@ -482,9 +496,9 @@ bool Game1::SpawnCard(int id, Player team, int spawnedBy)
     if (openSquares.empty())
         return false;
 
-    // Choose one of the empty squares at random.
     std::uniform_int_distribution<int> pickSquare(0, int(openSquares.size()) - 1);
     sf::Vector2i square = openSquares[pickSquare(random)];
+
     Card card(id, team);
     card.spawnedBy = spawnedBy;
     PlaceRuneOnBoard(card, square.y, square.x);
@@ -498,6 +512,7 @@ bool Game1::EvolveCards()
     std::vector<int> evolved = board.EvolveReadyCards(replacedBales);
     if (replacedBales > 0)
         audio.Play(SoundEffect::Destroy);
+
     for (int cardNumber : evolved)
     {
         // A new Rat King also gets its summon. Other evolved forms only attack.

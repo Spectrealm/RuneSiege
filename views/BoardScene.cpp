@@ -20,7 +20,7 @@ namespace
     const sf::FloatRect quitButton(restartButton.left + buttonWidth + Parameters::panel_gap, restartButton.top,
                                  buttonWidth, restartButton.height);
 
-    // Keep space for all nine runes and their spikes, even as the opponent plays cards.
+    // Leave space for a full opponent hand.
     sf::FloatRect OpponentCardBox(int index)
     {
         const int columns = Parameters::board_size;
@@ -37,7 +37,6 @@ namespace
 
 bool BoardScene::CanRestart() const
 {
-    // Restart is for an in-progress match. Results leave the Quit button available.
     return game.turnPhase != TurnPhase::Finished;
 }
 
@@ -72,13 +71,14 @@ void BoardScene::render()
 {
     draw_background();
     game.DrawPanel(boardPanel);
+
     sf::RenderWindow& window = Renderer::get_window();
     sf::Vector2f mouse = window.mapPixelToCoords(sf::Mouse::getPosition(window));
     game.DrawButton("Quit", quitButton, mouse);
     if (CanRestart())
         game.DrawButton("Restart", restartButton, mouse);
 
-    // Make a fresh list each frame because a rune can move from a hand to the board.
+    // Rebuild the draw list after runes move.
     std::vector<const Card*> drawList;
     game.board.Draw(drawList, game.neutralStone);
     const Card* selectedCard = nullptr;
@@ -120,6 +120,7 @@ void BoardScene::render()
     game.DrawLabel("Blue " + std::to_string(blueScore) + "    Red " + std::to_string(redScore),
                    {boardLeft, Parameters::screen_margin, boardPanel.width, Parameters::label_height});
     game.DrawRuneInfo(inspectedCard, infoArea, runeHeading);
+
     if (game.occupiedWarning && game.occupiedWarningClock.getElapsedTime().asSeconds() < Parameters::move_error_seconds)
         game.DrawLabel("That square is occupied.",
                        {boardLeft, Parameters::content_top + boardPanel.height + Parameters::panel_gap,
